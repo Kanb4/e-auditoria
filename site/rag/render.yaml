@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: e-auditoria-rag
+    runtime: docker
+    dockerfilePath: Dockerfile
+    region: oregon
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_LLM_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_VISION_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_EMBED_MODEL
+        value: gemini-embedding-001
+      - key: RAG_WORKING_DIR
+        value: /app/storage
+    disk:
+      name: rag-storage
+      mountPath: /app/storage
+      sizeGB: 1
+    healthCheckPath: /api/health
+    autoDeploy: true

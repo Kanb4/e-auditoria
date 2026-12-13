@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Montserrat", "Open Sans", sans-serif;
+  --color-brand: #4057c7;
+  --color-brand-dark: #3246ad;
+  --color-brand-light: #5d89e8;
+  --color-brand-active: #728cd6;
+  --color-brand-ink: #22307a;
+  --color-acessar: #5cc24f;
+  --color-acessar-dark: #49a83e;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #333;
+  background: #f1f2f4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ---------- brand logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  user-select: none;
+}
+.logo .logo-e {
+  font-size: 1.16em;
+  transform: translateY(1px);
+}
+.logo .logo-sep {
+  font-weight: 300;
+  margin: 0 0.01em;
+  opacity: 0.55;
+}
+.logo--grad {
+  background: linear-gradient(95deg, #24379c 0%, #4057c7 45%, #6d90f2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.logo--light {
+  color: #fff;
+}
+
+/* ---------- portal background ---------- */
+.portal-bg {
+  background-color: #4057c7;
+  background-image:
+    radial-gradient(1100px 520px at 82% -12%, rgba(255, 255, 255, 0.14), transparent 62%),
+    radial-gradient(900px 520px at -8% 108%, rgba(16, 24, 76, 0.28), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 22px),
+    linear-gradient(160deg, #455dd0 0%, #3d53c4 55%, #3649b4 100%);
+}
+
+/* ---------- scrollbars ---------- */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #c7cdda;
+  border-radius: 8px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- privacy blur used by the demo (as in the tutorials) ---------- */
+.blurred {
+  filter: blur(3px);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---------- tables ---------- */
+.grid-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.grid-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+/* ---------- markdown-ish chat ---------- */
+.chat-md p {
+  margin: 0 0 0.55rem;
+}
+.chat-md p:last-child {
+  margin-bottom: 0;
+}
+.chat-md strong {
+  font-weight: 700;
+  color: #1f2b57;
+}
+.chat-md ul {
+  margin: 0.25rem 0 0.6rem 1rem;
+  list-style: disc;
+}
+.chat-md li {
+  margin: 0.15rem 0;
+}
+.chat-md code {
+  background: #eef1f8;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 0.85em;
+}
+
+/* ---------- animations ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fade-up 0.25s ease-out both;
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+.typing-dot {
+  animation: pulse-dot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
