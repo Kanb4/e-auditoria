@@ -311,8 +311,8 @@ export default function Drive() {
       r.date,
       brl(r.value),
       r.number,
-      r.cnpj,
       r.emitter,
+      r.cnpj,
       r.key,
       ...(incluirEventos ? [r.cce, r.origin] : []),
     ]);
