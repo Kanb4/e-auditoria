@@ -1,5 +1,42 @@
 import { useEffect, useRef, useState } from "react";
-import { Bot, ChevronDown, Loader2, Send, Sparkles, X } from "lucide-react";
+import { Bot, ChevronDown, Loader2, Send, Sparkles, X, RefreshCw } from "lucide-react";
+
+function saveChatHistory(messages: any[]) {
+  try {
+    const history = messages
+      .filter((m) => m.role === "user")
+      .map((userMsg) => {
+        const assistantMsg = messages.find((m, i) => m.role === "assistant" && i > messages.indexOf(userMsg));
+        return {
+          id: crypto.randomUUID(),
+          question: userMsg.content,
+          answer: assistantMsg?.content || "",
+          sources: assistantMsg?.sources?.map((s: any) => s.title) || [],
+          timestamp: Date.now(),
+        };
+      });
+    const existing = JSON.parse(localStorage.getItem("chatHistory") || "[]");
+    const merged = [...history, ...existing].slice(0, 50);
+    localStorage.setItem("chatHistory", JSON.stringify(merged));
+  } catch {}
+}
+
+function showToast(message: string, type: "error" | "info" = "info") {
+  const container = document.getElementById("toast-container");
+  if (!container) return;
+  const toast = document.createElement("div");
+  toast.className = `fixed bottom-6 left-1/2 z-[60] w-[min(440px,calc(100vw-2rem))] -translate-x-1/2 rounded-lg px-4 py-3 text-center text-[12.5px] font-medium shadow-2xl fade-up ${
+    type === "error" ? "bg-red-600 text-white" : "bg-[#1f2b57] text-white"
+  }`;
+  toast.innerHTML = `<div class="flex items-center justify-center gap-2">${type === "error" ? '<span class="size-5 grid place-items-center"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>' : ""}${message}</div>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translate(-50%, 10px)";
+    toast.style.transition = "all 0.3s ease";
+    setTimeout(() => toast.remove(), 300);
+  }, 4000);
+}
 
 type Source = { title: string; snippet: string; score?: number };
 type Msg = {
@@ -73,9 +110,12 @@ export default function ChatWidget() {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
   }, [messages, busy, open]);
 
+  const [lastQuestion, setLastQuestion] = useState<string>("");
+
   async function ask(question: string) {
     const q = question.trim();
     if (!q || busy) return;
+    setLastQuestion(q);
     setMessages((m) => [...m, { role: "user", content: q }]);
     setInput("");
     setBusy(true);
@@ -87,20 +127,27 @@ export default function ChatWidget() {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      setMessages((m) => [
-        ...m,
-        {
-          role: "assistant",
-          content: data.answer || fallback,
-          sources: data.sources,
-          mode: data.mode === "local" ? "local" : "rag",
-        },
-      ]);
+      const newAssistantMsg = {
+        role: "assistant" as const,
+        content: data.answer || fallback,
+        sources: data.sources,
+        mode: (data.mode === "local" ? "local" : "rag") as "local" | "rag",
+      };
+      setMessages((m) => {
+        const updated = [...m, newAssistantMsg];
+        saveChatHistory(updated);
+        return updated;
+      });
     } catch {
+      showToast("Erro ao conectar com o backend. Usando busca local.", "error");
       setMessages((m) => [...m, { role: "assistant", content: fallback }]);
     } finally {
       setBusy(false);
     }
+  }
+
+  function retryLast() {
+    if (lastQuestion) ask(lastQuestion);
   }
 
   return (
@@ -206,6 +253,17 @@ export default function ChatWidget() {
                       )}
                     </div>
                   )}
+                  {m.content === fallback && i === messages.length - 1 && (
+                    <div className="flex justify-start mt-1.5">
+                      <button
+                        onClick={retryLast}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#4057c7] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#4057c7] transition hover:bg-[#4057c7] hover:text-white"
+                      >
+                        <RefreshCw size={12} />
+                        Tentar novamente
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -258,6 +316,7 @@ export default function ChatWidget() {
         </span>
         {open ? "Fechar assistente" : "Assistente IA"}
       </button>
+      <div id="toast-container" className="fixed bottom-6 left-1/2 z-[60] w-[min(440px,calc(100vw-2rem))] -translate-x-1/2 flex flex-col gap-2 items-center pointer-events-none" />
     </>
   );
 }
