@@ -1,17 +1,9 @@
 import { Link } from "react-router-dom";
-import { ShieldCheck, FileText, Upload, Search, Trash2, ChevronDown, LayoutGrid, CheckCircle, MessageSquare, ChevronRight } from "lucide-react";
+import { ShieldCheck, FileText, Upload, Search, Trash2, LayoutGrid, CheckCircle, ChevronRight } from "lucide-react";
 import Logo from "../components/Logo";
 import { useState, useEffect } from "react";
 
-type Tab = "chats" | "ferramentas" | "arquivos";
-
-interface ChatItem {
-  id: string;
-  question: string;
-  answer: string;
-  timestamp: number;
-  sources?: string[];
-}
+type Tab = "ferramentas" | "arquivos";
 
 interface ToolItem {
   slug: string;
@@ -31,27 +23,18 @@ interface FileItem {
 }
 
 export default function Resultados() {
-  const [activeTab, setActiveTab] = useState<Tab>("chats");
-  const [chats, setChats] = useState<ChatItem[]>([]);
+  const [activeTab, setActiveTab] = useState<Tab>("ferramentas");
   const [toolHistory, setToolHistory] = useState<ToolItem[]>([]);
   const [files, setFiles] = useState<FileItem[]>([]);
   const [search, setSearch] = useState("");
-  const [expandedChat, setExpandedChat] = useState<string | null>(null);
 
   useEffect(() => {
-    const savedChats = JSON.parse(localStorage.getItem("chatHistory") || "[]");
-    setChats(savedChats.sort((a: ChatItem, b: ChatItem) => b.timestamp - a.timestamp));
-
     const savedTools = JSON.parse(localStorage.getItem("recentTools") || "[]");
     setToolHistory(savedTools);
 
     const savedFiles = JSON.parse(localStorage.getItem("uploadedFiles") || "[]");
     setFiles(savedFiles);
   }, []);
-
-  const filteredChats = chats.filter(
-    (c) => c.question.toLowerCase().includes(search.toLowerCase()) || c.answer.toLowerCase().includes(search.toLowerCase())
-  );
 
   const filteredTools = toolHistory.filter(
     (t) => t.title.toLowerCase().includes(search.toLowerCase()) || t.grupo.toLowerCase().includes(search.toLowerCase())
@@ -60,11 +43,6 @@ export default function Resultados() {
   const filteredFiles = files.filter(
     (f) => f.name.toLowerCase().includes(search.toLowerCase())
   );
-
-  const clearChats = () => {
-    localStorage.removeItem("chatHistory");
-    setChats([]);
-  };
 
   const clearTools = () => {
     localStorage.removeItem("recentTools");
@@ -88,7 +66,6 @@ export default function Resultados() {
   };
 
   const tabs: { id: Tab; label: string; icon: any; count: number }[] = [
-    { id: "chats", label: "Chats", icon: MessageSquare, count: chats.length },
     { id: "ferramentas", label: "Ferramentas", icon: LayoutGrid, count: toolHistory.length },
     { id: "arquivos", label: "Arquivos", icon: FileText, count: files.length },
   ];
@@ -148,69 +125,6 @@ export default function Resultados() {
               />
             </div>
           </div>
-
-          {activeTab === "chats" && (
-            <div className="space-y-3">
-              {filteredChats.length === 0 ? (
-                <div className="flex flex-col items-center justify-center gap-3 py-12 text-white/50">
-                  <MessageSquare size={48} />
-                  <p className="text-[13px]">{search ? "Nenhum chat encontrado" : "Nenhum chat ainda"}</p>
-                  {search && <button onClick={() => setSearch("")} className="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300">Limpar busca</button>}
-                </div>
-              ) : (
-                filteredChats.map((chat) => (
-                  <details
-                    key={chat.id}
-                    open={expandedChat === chat.id}
-                    onToggle={() => setExpandedChat(expandedChat === chat.id ? null : chat.id)}
-                    className="group rounded-lg bg-white/5 ring-1 ring-white/10 open:ring-emerald-500/30"
-                  >
-                    <summary className="flex items-start justify-between gap-4 p-4 cursor-pointer list-none">
-                      <div className="flex-1 min-w-0">
-                        <p className="font-medium text-white/90">{chat.question}</p>
-                        <p className="mt-1 text-[11px] text-white/50">{formatDate(chat.timestamp)}</p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {chat.sources && chat.sources.length > 0 && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
-                            <CheckCircle size={10} />
-                            {chat.sources.length} fontes
-                          </span>
-                        )}
-                        <ChevronDown size={16} className="text-white/50 transition group-open:rotate-180" />
-                      </div>
-                    </summary>
-                    <div className="px-4 pb-4 border-t border-white/10">
-                      <div className="prose prose-invert max-w-none text-[12px] text-white/80 whitespace-pre-wrap">
-                        {chat.answer}
-                      </div>
-                      {chat.sources && chat.sources.length > 0 && (
-                        <div className="mt-3 space-y-1">
-                          <p className="text-[10px] font-medium text-white/60">Fontes:</p>
-                          {chat.sources.map((src, i) => (
-                            <span key={i} className="inline-block mr-2 mb-1 rounded bg-white/5 px-2 py-0.5 text-[10px] text-white/70">
-                              {src}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </details>
-                ))
-              )}
-              {chats.length > 0 && (
-                <div className="mt-4 flex justify-end">
-                  <button
-                    onClick={clearChats}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-red-500/50 bg-red-500/10 px-3 py-1.5 text-[10.5px] font-semibold text-red-400 transition hover:bg-red-500/20"
-                  >
-                    <Trash2 size={12} />
-                    Limpar histórico
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
 
           {activeTab === "ferramentas" && (
             <div className="space-y-2">

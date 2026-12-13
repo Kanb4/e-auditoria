@@ -12,11 +12,8 @@ import Login from "./pages/Login";
 import Configuracoes from "./pages/Configuracoes";
 import Ajuda from "./pages/Ajuda";
 import Resultados from "./pages/Resultados";
-import ChatWidget from "./components/ChatWidget";
-import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 
 export default function App() {
-  useKeyboardShortcuts();
   return (
     <>
       <Routes>
@@ -111,7 +108,6 @@ export default function App() {
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <ChatWidget />
     </>
   );
 }
