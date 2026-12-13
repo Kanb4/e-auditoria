@@ -4,17 +4,15 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  Clock,
   FolderOpen,
-  HelpCircle,
   Home,
   LayoutGrid,
   ListChecks,
   Pencil,
   Search,
   Trash2,
-  User,
 } from "lucide-react";
+import PageHeader from "../components/PageHeader";
 import { calcItems } from "../lib/data";
 
 const tabs = ["Configurações", "Documentos", "Classificação", "Resultado PIS", "Resultados COFINS"];
@@ -52,28 +50,10 @@ export default function Calculador() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#eef0f3]">
-      <header className="flex h-[54px] items-center gap-3 bg-[#17a5a1] px-5 text-white">
-        <Link to="/recuperador" title="Voltar ao e-Recuperador">
-          <span className="font-display text-[23px] font-extrabold tracking-tight">CALCULADOR</span>
-        </Link>
-        <span className="hidden text-[9px] font-semibold uppercase tracking-[0.16em] text-white/70 sm:block">
-          Precificação na reforma tributária
-        </span>
-        <div className="ml-auto flex items-center gap-1 text-white/85">
-          <Link to="/tarefas" title="Ferramentas de auditoria" className="grid size-8 place-items-center rounded hover:bg-white/10">
-            <LayoutGrid size={17} />
-          </Link>
-          <button className="grid size-8 place-items-center rounded hover:bg-white/10">
-            <HelpCircle size={17} />
-          </button>
-          <button className="grid size-8 place-items-center rounded hover:bg-white/10">
-            <Clock size={17} />
-          </button>
-          <button className="grid size-8 place-items-center rounded hover:bg-white/10">
-            <User size={17} />
-          </button>
-        </div>
-      </header>
+      <PageHeader
+        title="e-Calculador"
+        subtitle="15 calculadoras validadas (ICMS-ST, DIFAL, FCP, etc.)"
+      />
 
       <div className="flex flex-1">
         <aside className="hidden w-[232px] shrink-0 flex-col bg-[#1d2748] py-4 text-white/90 md:flex">

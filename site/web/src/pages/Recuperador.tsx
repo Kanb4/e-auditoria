@@ -2,18 +2,15 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import {
   ArrowRight,
-  Bell,
   BriefcaseBusiness,
   CircleDollarSign,
   HandCoins,
-  HelpCircle,
   LayoutGrid,
   Lightbulb,
   ScanSearch,
   Share2,
-  User,
 } from "lucide-react";
-import Logo from "../components/Logo";
+import PageHeader from "../components/PageHeader";
 
 const cards = [
   {
@@ -60,33 +57,15 @@ export default function Recuperador() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#eceef1]">
-      <header className="flex h-[62px] items-center gap-3 bg-white px-6">
-        <Link to="/" title="Voltar ao portal">
-          <Logo suffix="Recuperador" size="md" />
-        </Link>
-        <div className="ml-auto flex items-center gap-1 text-[#6a7280]">
-          <button className="grid size-9 place-items-center rounded transition hover:bg-[#f1f3f7]" title="Meus contratos">
-            <BriefcaseBusiness size={18} />
+      <PageHeader
+        title="e-Recuperador"
+        subtitle="Diagnóstico, créditos, contratos, multiplicador"
+        actions={
+          <button className="grid size-9 place-items-center rounded transition hover:bg-white/10" title="Meus contratos">
+            <BriefcaseBusiness size={18} className="text-white/85" />
           </button>
-          <Link
-            to="/tarefas"
-            className="grid size-9 place-items-center rounded transition hover:bg-[#f1f3f7]"
-            title="Ferramentas de auditoria"
-          >
-            <LayoutGrid size={18} />
-          </Link>
-          <button className="grid size-9 place-items-center rounded transition hover:bg-[#f1f3f7]" title="Ajuda">
-            <HelpCircle size={18} />
-          </button>
-          <button className="relative grid size-9 place-items-center rounded transition hover:bg-[#f1f3f7]" title="Notificações">
-            <Bell size={18} />
-            <span className="absolute right-2 top-2 size-1.5 rounded-full bg-[#d9534f]" />
-          </button>
-          <button className="grid size-9 place-items-center rounded transition hover:bg-[#f1f3f7]" title="Usuário">
-            <User size={18} />
-          </button>
-        </div>
-      </header>
+        }
+      />
 
       <main className="flex flex-1 flex-col items-center px-6 pb-14 pt-12">
         <h1 className="font-display text-[30px] font-bold tracking-[0.01em] text-[#47509b]">

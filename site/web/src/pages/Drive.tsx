@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { csv } from "../lib/tools";
 import {
   BarChart3,
@@ -14,18 +14,15 @@ import {
   Files,
   FileText,
   Filter,
-  HelpCircle,
-  History,
   Info,
   LayoutGrid,
   Menu,
   Search,
   Trash2,
   Upload,
-  User,
   X,
 } from "lucide-react";
-import Logo from "../components/Logo";
+import PageHeader from "../components/PageHeader";
 import { documents } from "../lib/data";
 import type { Doc } from "../lib/data";
 
@@ -329,32 +326,38 @@ export default function Drive() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#eef1f5]">
-      {/* topo */}
-      <header className="flex h-[62px] items-center gap-3 bg-white px-5 shadow-[0_1px_0_rgba(0,0,0,0.06)]">
-        <Link to="/" title="Voltar ao portal">
-          <Logo suffix="Drive" size="md" />
-        </Link>
-        <div className="ml-auto flex items-center gap-1 text-[#6a7280]">
-          <Link
-            to="/tarefas"
-            className="grid size-9 place-items-center rounded transition hover:bg-[#f1f3f7]"
-            title="Ferramentas de auditoria"
-          >
-            <LayoutGrid size={18} />
-          </Link>
-          <button className="grid size-9 place-items-center rounded transition hover:bg-[#f1f3f7]" title="Ajuda">
-            <HelpCircle size={18} />
-          </button>
-          <button className="grid size-9 place-items-center rounded transition hover:bg-[#f1f3f7]" title="Histórico">
-            <History size={18} />
-          </button>
-          <button className="grid size-9 place-items-center rounded transition hover:bg-[#f1f3f7]" title="Usuário">
-            <User size={18} />
-          </button>
-        </div>
-      </header>
+      <PageHeader
+        title="e-Drive"
+        subtitle="Importação XML, DANFE, export CSV"
+        actions={
+          <div className="flex items-center gap-2">
+            <div className="relative hidden sm:block">
+              <input
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setPage(1);
+                }}
+                placeholder="Pesquisar chave"
+                className="h-[30px] w-[230px] rounded-sm border border-transparent bg-white pl-2.5 pr-8 text-[12px] text-[#333] outline-none placeholder:text-[#9aa1ad] focus:border-[#a9b9ec]"
+              />
+              <Search size={15} className="absolute right-2 top-1/2 -translate-y-1/2 text-[#9aa1ad]" />
+            </div>
+            <button
+              onClick={() => setPanel((p) => !p)}
+              className={`grid size-[30px] place-items-center rounded-sm border transition ${
+                range || panel
+                  ? "border-white bg-white text-[#3f56c6]"
+                  : "border-white/40 hover:bg-white/15"
+              }`}
+              title="Filtros"
+            >
+              <Filter size={14} />
+            </button>
+          </div>
+        }
+      />
 
-      {/* barra azul */}
       <div className="flex h-[52px] items-center gap-3 bg-[#3f56c6] px-4 text-white">
         <button className="rounded p-1 transition hover:bg-white/10" title="Menu">
           <Menu size={19} />
@@ -363,32 +366,9 @@ export default function Drive() {
           Documentos Fiscais
         </span>
         <div className="ml-auto flex items-center gap-2">
-          <div className="relative hidden sm:block">
-            <input
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPage(1);
-              }}
-              placeholder="Pesquisar chave"
-              className="h-[30px] w-[230px] rounded-sm border border-transparent bg-white pl-2.5 pr-8 text-[12px] text-[#333] outline-none placeholder:text-[#9aa1ad] focus:border-[#a9b9ec]"
-            />
-            <Search size={15} className="absolute right-2 top-1/2 -translate-y-1/2 text-[#9aa1ad]" />
-          </div>
           <button className="hidden h-[30px] items-center gap-1.5 rounded-sm border border-white/30 bg-white/10 px-2.5 text-[11.5px] transition hover:bg-white/20 sm:flex">
             <Files size={13} />
             ( 02540393000151 ) Industria TEST
-          </button>
-          <button
-            onClick={() => setPanel((p) => !p)}
-            className={`grid size-[30px] place-items-center rounded-sm border transition ${
-              range || panel
-                ? "border-white bg-white text-[#3f56c6]"
-                : "border-white/40 hover:bg-white/15"
-            }`}
-            title="Filtros"
-          >
-            <Filter size={14} />
           </button>
         </div>
       </div>

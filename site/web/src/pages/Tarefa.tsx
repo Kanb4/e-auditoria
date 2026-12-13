@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle2, FolderOpen, Target, Wrench } from "lucide-react";
-import Logo from "../components/Logo";
+import PageHeader from "../components/PageHeader";
 import GroupIcon from "../components/GroupIcon";
 import CalcToolView from "../components/ferramentas/CalcToolView";
 import SpedTool from "../components/ferramentas/SpedTool";
@@ -98,25 +98,18 @@ export default function Tarefa() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f3f5f9]">
-      <header className="sticky top-0 z-40 flex h-[58px] items-center gap-3 border-b border-[#e6eaf2] bg-white/95 px-5 backdrop-blur">
-        <Link to="/" title="Voltar ao portal">
-          <Logo suffix="Ferramentas" size="md" />
-        </Link>
-        <span className="hidden h-5 w-px bg-[#e2e7f0] sm:block" />
-        <nav className="hidden items-center gap-1.5 text-[10.5px] text-[#8b93a5] sm:flex">
-          <Link to="/tarefas" className="hover:text-[#3f56c6]">
-            Ferramentas
+      <PageHeader
+        title={rotina.title}
+        subtitle={`${rotina.grupo} · ${nomeFerramenta[rotina.tool] ?? rotina.tool}`}
+        actions={
+          <Link
+            to="/tarefas"
+            className="inline-flex items-center gap-1.5 rounded border border-white/20 bg-white/10 px-3 py-1.5 text-[10.5px] font-semibold text-white/90 transition hover:bg-white/20"
+          >
+            <ArrowLeft size={12} /> Todas as ferramentas
           </Link>
-          <span>/</span>
-          <span>{rotina.grupo}</span>
-        </nav>
-        <Link
-          to="/tarefas"
-          className="ml-auto inline-flex items-center gap-1.5 rounded border border-[#d7dce7] bg-white px-2.5 py-1.5 text-[10.5px] font-semibold text-[#4b5568] transition hover:bg-[#f7f9fd]"
-        >
-          <ArrowLeft size={12} /> Todas as ferramentas
-        </Link>
-      </header>
+        }
+      />
 
       <div className="border-b border-[#e6eaf2] bg-white">
         <div className="mx-auto w-full max-w-[1320px] px-5 py-6">

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, BookOpenCheck, Search, SlidersHorizontal } from "lucide-react";
-import Logo from "../components/Logo";
+import { ArrowRight, Search, SlidersHorizontal } from "lucide-react";
+import PageHeader from "../components/PageHeader";
 import GroupIcon from "../components/GroupIcon";
 import { gruposRotinas, rotinas } from "../lib/rotinas";
 
@@ -50,21 +50,10 @@ export default function Tarefas() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f3f5f9]">
-      <header className="sticky top-0 z-40 flex h-[60px] items-center gap-3 border-b border-[#e6eaf2] bg-white/95 px-5 backdrop-blur">
-        <Link to="/" title="Voltar ao portal">
-          <Logo suffix="Ferramentas" size="md" />
-        </Link>
-        <div className="ml-4 hidden items-center gap-2 rounded-full bg-[#f0f3fa] px-3 py-1.5 text-[11px] text-[#6f7889] sm:flex">
-          <BookOpenCheck size={14} className="text-[#3f56c6]" />
-          Auditoria, cálculo, recuperação e monitoramento
-        </div>
-        <Link
-          to="/"
-          className="ml-auto rounded border border-[#d7dce7] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-[#4b5568] transition hover:bg-[#f7f9fd]"
-        >
-          Portal
-        </Link>
-      </header>
+      <PageHeader
+        title="Ferramentas"
+        subtitle="54 rotinas agrupadas por produto — cada uma executa, calcula e entrega"
+      />
 
       <main className="mx-auto w-full max-w-[1320px] px-5 py-8">
         <div className="rounded-2xl bg-gradient-to-br from-[#1d2b5c] via-[#2f469f] to-[#3f56c6] px-7 py-7 text-white shadow-[0_18px_40px_-22px_rgba(20,35,100,0.8)]">

@@ -4,14 +4,12 @@ import {
   Activity,
   AlertTriangle,
   ArrowRight,
-  Bell,
   Building2,
   CheckCircle2,
   ChevronRight,
   Clock3,
   Download,
   FileSearch,
-  HelpCircle,
   LayoutDashboard,
   LayoutGrid,
   Menu,
@@ -23,9 +21,8 @@ import {
   Store,
   Ticket,
   Upload,
-  User,
 } from "lucide-react";
-import Logo from "../components/Logo";
+import PageHeader from "../components/PageHeader";
 import { companies, ncmRows } from "../lib/data";
 import type { Company } from "../lib/data";
 
@@ -91,36 +88,15 @@ export default function Monitoramento() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f7fa]">
-      <header className="flex h-[58px] items-center gap-3 border-b border-[#e5e8ef] bg-white px-4">
-        <button onClick={() => notify("Menu lateral fixo nesta demonstração.")} className="text-[#7c8496]">
-          <Menu size={19} />
-        </button>
-        <Link to="/" title="Voltar ao portal" className="flex items-center gap-2">
-          <Logo suffix="AUDITORIA" size="sm" />
-          <span className="hidden text-[10px] font-bold uppercase tracking-[0.14em] text-[#98a0b3] sm:block">
-            Auditoria &amp; Simulações
-          </span>
-        </Link>
-        <div className="ml-auto flex items-center gap-1 text-[#7c8496]">
-          <Link
-            to="/tarefas"
-            title="Ferramentas de auditoria"
-            className="hidden items-center gap-1.5 rounded border border-[#e3e7ef] px-2.5 py-1 text-[10.5px] font-semibold text-[#5f6779] transition hover:bg-[#f4f6fa] sm:flex"
-          >
-            <LayoutGrid size={13} /> Ferramentas
-          </Link>
-          <button className="grid size-8 place-items-center rounded hover:bg-[#f4f6fa]">
-            <HelpCircle size={17} />
+      <PageHeader
+        title="Monitoramento"
+        subtitle="Obrigações, prazos, NCM/CEST, alertas"
+        actions={
+          <button onClick={() => notify("Menu lateral fixo nesta demonstração.")} className="text-white/85">
+            <Menu size={19} />
           </button>
-          <button className="relative grid size-8 place-items-center rounded hover:bg-[#f4f6fa]">
-            <Bell size={17} />
-            <span className="absolute right-2 top-2 size-1.5 rounded-full bg-[#d9534f]" />
-          </button>
-          <button className="ml-1 grid size-8 place-items-center rounded-full bg-[#e9eefb] text-[#3f56c6]">
-            <User size={16} />
-          </button>
-        </div>
-      </header>
+        }
+      />
 
       <div className="flex flex-1">
         <aside className="hidden w-[228px] shrink-0 flex-col border-r border-[#e5e8ef] bg-white py-4 md:flex">

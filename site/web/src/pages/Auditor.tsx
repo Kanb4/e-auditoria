@@ -3,23 +3,19 @@ import { Link } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowRight,
-  Bell,
   Building2,
   CheckCircle2,
-  ChevronDown,
   ChevronRight,
   Download,
   FileSpreadsheet,
   FileText,
-  HelpCircle,
   LayoutGrid,
   Menu,
   Play,
   Upload,
-  User,
   X,
 } from "lucide-react";
-import Logo from "../components/Logo";
+import PageHeader from "../components/PageHeader";
 import { findings } from "../lib/data";
 import type { Finding } from "../lib/data";
 import { analisarSped, type AnaliseSped } from "../lib/sped";
@@ -138,27 +134,10 @@ export default function Auditor() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f1f3f6]">
-      {/* header */}
-      <header className="flex h-[58px] items-center gap-6 bg-white px-5 shadow-[0_1px_0_rgba(0,0,0,0.06)]">
-        <Link to="/" title="Voltar ao portal">
-          <Logo suffix="Auditor" size="sm" />
-        </Link>
-        <nav className="hidden items-center gap-1 text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#7c8496] md:flex">
-          {["Início", "Auditoria Avulsa", "Resultados"].map((item, i) => (
-            <button
-              key={item}
-              className={`rounded px-3 py-2 transition hover:bg-[#f1f3f7] ${
-                i === 1 ? "text-[#3f56c6]" : ""
-              }`}
-            >
-              {item}
-            </button>
-          ))}
-          <button className="flex items-center gap-1 rounded px-3 py-2 transition hover:bg-[#f1f3f7]">
-            Mais <ChevronDown size={12} />
-          </button>
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
+      <PageHeader
+        title="e-Auditor"
+        subtitle="Analisador SPED real, cruzamentos, achados"
+        actions={
           <button
             onClick={() => notify("Selecione um arquivo abaixo para habilitar a importação.")}
             className="flex items-center gap-1.5 rounded bg-[#5cc24f] px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.06em] text-white transition hover:bg-[#49a83e]"
@@ -167,25 +146,8 @@ export default function Auditor() {
             Importar
             <span className="rounded bg-white/25 px-1 py-0.5 text-[9.5px]">0/2</span>
           </button>
-          <span className="mx-1 h-5 w-px bg-[#e3e7ef]" />
-          <Link
-            to="/tarefas"
-            title="Ferramentas de auditoria"
-            className="grid size-8 place-items-center rounded text-[#7c8496] hover:bg-[#f1f3f7]"
-          >
-            <LayoutGrid size={17} />
-          </Link>
-          <button className="grid size-8 place-items-center rounded text-[#7c8496] hover:bg-[#f1f3f7]">
-            <HelpCircle size={17} />
-          </button>
-          <button className="grid size-8 place-items-center rounded text-[#7c8496] hover:bg-[#f1f3f7]">
-            <Bell size={17} />
-          </button>
-          <button className="grid size-8 place-items-center rounded text-[#7c8496] hover:bg-[#f1f3f7]">
-            <User size={17} />
-          </button>
-        </div>
-      </header>
+        }
+      />
 
       {/* barra do painel */}
       <div className="flex h-[46px] items-center gap-3 bg-[#2b3f9e] px-4 text-white">
